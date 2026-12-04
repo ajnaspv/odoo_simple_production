@@ -15,23 +15,24 @@ class SimpleProduction(models.Model):
     ], default='draft')
 
     def action_produce_btn(self):
-        self.product_id.qty_available +=self.product_qty
+        self.product_id.qty_available += self.product_qty
         self.production_state = 'produced'
 
     @api.depends('product_id', 'product_qty')
     def _compute_product_id(self):
         """ On change category ids select guest name"""
-        self.write({
-            'simple_production_line_ids': [
-                Command.clear() ]})
-        bom= self.env['simple.production.bom'].search([('product_id', '=', self.product_id)])
-        bom_lines = bom.bom_line_ids
-        for line in bom_lines:
-            self.write({
+        for record in self:
+            record.write({
                 'simple_production_line_ids': [
-                    Command.create({
-                        'product_id': line.product_id.id,
-                        'to_consume': (self.product_qty * line.bom_qty)
-                    })
-                ],
-            })
+                    Command.clear() ]})
+            bom= record.env['simple.production.bom'].search([('product_id', '=', record.product_id)])
+            bom_lines = bom.bom_line_ids
+            for line in bom_lines:
+                record.write({
+                    'simple_production_line_ids': [
+                        Command.create({
+                            'product_id': line.product_id.id,
+                            'to_consume': (record.product_qty * line.bom_qty)
+                        })
+                    ],
+                })

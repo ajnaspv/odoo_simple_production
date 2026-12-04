@@ -10,7 +10,7 @@
         'security/ir.access.csv',
         'views/simple_production_views.xml',
         'views/simple_production_bom_views.xml',
-        'data/demo_product_category_data.xml',
+        'data/demo_stock_route_data.xml',
 
         'views/simple_production_menus.xml',
     ],

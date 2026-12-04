@@ -5,9 +5,9 @@ class SaleOrder(models.Model):
 
     def action_confirm(self):
         for order in self.order_line:
-            if order.categ_id == self.env.ref('simple_production.product_category_special_products'):
+            if self.env.ref('simple_production.stock_route_simple_production') in order.product_id.route_ids:
                 self.env['simple.production'].create({
-                    'product_id' : order.product_id.id,
-                    'product_qty' : order.product_uom_qty,
+                    'product_id': order.product_id.id,
+                    'product_qty': order.product_uom_qty,
                 })
         return super().action_confirm()

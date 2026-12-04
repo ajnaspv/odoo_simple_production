@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<odoo noupdate="1">
-
-    <record id="product_category_special_products" model="product.category">
-        <field name="name">Special Products</field>
-    </record>
-
-</odoo>

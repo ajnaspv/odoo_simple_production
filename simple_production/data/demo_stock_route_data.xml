@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+
+    <record id="stock_route_simple_production" model="stock.route">
+        <field name="name">Simple Production</field>
+        <field name="product_selectable">True</field>
+    </record>
+
+</odoo>
