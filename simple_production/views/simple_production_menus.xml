@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="simple_production_menu_root" name="Simple Production">
+        <menuitem id="simple_production_model_menu_action" action="simple_production_model_action" name="Produce"/>
+        <menuitem id="simple_production_bom_model_menu_action" action="simple_production_bom_model_action" name="BoM"/>
+    </menuitem>
+</odoo>
