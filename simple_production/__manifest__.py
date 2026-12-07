@@ -11,6 +11,7 @@
         'views/simple_production_views.xml',
         'views/simple_production_bom_views.xml',
         'data/demo_stock_route_data.xml',
+        'data/ir_sequence_data.xml',
 
         'views/simple_production_menus.xml',
     ],
